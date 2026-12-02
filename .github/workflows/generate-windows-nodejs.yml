@@ -20,6 +20,8 @@ jobs:
           New-Item -ItemType Directory -Force nodejs-src
           curl -fSL "https://github.com/nodejs/node/archive/refs/tags/${tag}.tar.gz" |
             tar -xzf - -C nodejs-src --strip-components=1
+          curl https://github.com/nodejs/node/commit/fa49b1361b320c7dcccf7919b11186ede5aa8996.diff |
+            git -C nodejs-src apply
           "dir=$(Resolve-Path nodejs-src)" >> "$env:GITHUB_OUTPUT"
 
       - name: prefix zlib symbols
