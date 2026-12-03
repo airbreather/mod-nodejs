@@ -1,12 +1,12 @@
 if ((NOT NODEJS_INCLUDE_DIR) OR (NOT NODEJS_LIB))
   include(FetchContent)
-  message(STATUS "mod-nodejs: using libnode v26.10.0 from the GitHub release")
+  message(STATUS "mod-nodejs: using libnode v26.14.0 from the GitHub release")
   if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
     FetchContent_Declare(
             nodejs_linux
 
-            URL                        https://github.com/airbreather/mod-nodejs/releases/download/libnode-v26.10.0/libnode-linux-v26.10.0.tar.zst
-            URL_HASH                   SHA256=3fc59ba12defa7df303ae1bf536a9cda3df59f12f2baaa5a624516d4df4aaad7
+            URL                        https://github.com/airbreather/mod-nodejs/releases/download/libnode-v26.14.0/libnode-linux-v26.14.0.tar.zst
+            URL_HASH                   SHA256=b81e9746bf3da71a0d5f2fa9bc0491890e68c2a72ca75886a5c92cfbc3f5eca4
             DOWNLOAD_EXTRACT_TIMESTAMP true
     )
 
@@ -18,8 +18,8 @@ if ((NOT NODEJS_INCLUDE_DIR) OR (NOT NODEJS_LIB))
     FetchContent_Declare(
             nodejs_win
 
-            URL                        https://github.com/airbreather/mod-nodejs/releases/download/libnode-v26.10.0/libnode-windows-v26.10.0.7z
-            URL_HASH                   SHA256=e3b53f7cdebb3a731e50b55024d2adf31e9ae8c064e72170bc5a449c64a3a0b7
+            URL                        https://github.com/airbreather/mod-nodejs/releases/download/libnode-v26.14.0/libnode-windows-v26.14.0.7z
+            URL_HASH                   SHA256=ee3242b5642cf98f68c816bd49d3ffa71d81d5b196884821c98122d5dd035aba
             DOWNLOAD_EXTRACT_TIMESTAMP true
     )
 
