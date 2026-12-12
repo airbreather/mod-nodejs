@@ -13,6 +13,7 @@
 #include "Pet.h"
 #include "PetDefines.h"
 #include "SharedDefines.h"
+#include "SpellHistory.h"
 #include "SpellMgr.h"
 #include "TemporarySummon.h"
 
@@ -127,7 +128,7 @@ v8::Local<v8::FunctionTemplate> jcreate_template<Pet *>() {
 		pet->ClearCastWhenWillAvailable();
 	});
 	reg_method(ft, "removeSpellCooldown", [](Pet * pet, uint32_t const spell_id, bool const update) {
-		pet->RemoveSpellCooldown(spell_id, update);
+		pet->GetSpellHistory()->ResetCooldown(spell_id, update);
 	});
 	reg_method(ft, "addSpell", [](Pet * pet, uint32_t const spellId, std::optional<ActiveStates> const activeOpt, std::optional<PetSpellState> const stateOpt, std::optional<PetSpellType> const typeOpt) {
 		return pet->addSpell(spellId, activeOpt.value_or(ACT_DECIDE), stateOpt.value_or(PETSPELL_NEW), typeOpt.value_or(PETSPELL_NORMAL));

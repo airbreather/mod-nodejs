@@ -51,6 +51,7 @@
 #include "RandomPlayerbotMgr.h"
 #endif
 #include "SharedDefines.h"
+#include "SpellHistory.h"
 #include "Unit.h"
 #include "UnitDefines.h"
 #include "UnixTimestamp.h"
@@ -567,7 +568,7 @@ v8::Local<v8::FunctionTemplate> jcreate_template<Player *>() {
 		return temp && player->CanUseItem(temp) == EQUIP_ERR_OK;
 	});
 	reg_method(ft, "hasSpellCooldown", [](Player * player, uint32_t const spellId) {
-		return player->HasSpellCooldown(spellId);
+		return player->GetSpellHistory()->HasCooldown(spellId);
 	});
 	reg_method(ft, "canShareQuest", [](Player * player, uint32_t const questId) {
 		return player->CanShareQuest(questId);
@@ -683,7 +684,7 @@ v8::Local<v8::FunctionTemplate> jcreate_template<Player *>() {
 		return player->GetQuestRewardStatus(questId);
 	});
 	reg_method(ft, "getSpellCooldownDelay", [](Player * player, uint32_t const spellId) {
-		return player->GetSpellCooldownDelay(spellId);
+		return player->GetSpellHistory()->GetRemainingCooldown(spellId);
 	});
 	reg_method(ft, "hasAtLoginFlag", [](Player * player, AtLoginFlags const flag) {
 		return player->HasAtLoginFlag(flag);
@@ -931,12 +932,7 @@ v8::Local<v8::FunctionTemplate> jcreate_template<Player *>() {
 		player->SendClearCooldown(spellId, target);
 	});
 	reg_method(ft, "resetAllCooldowns", [](Player * player) {
-		for (
-			auto & cooldowns = player->GetSpellCooldownMap();
-			auto const key : cooldowns | std::views::keys
-		) {
-			player->RemoveSpellCooldown(key, true);
-		}
+		player->GetSpellHistory()->ResetAllCooldowns();
 	});
 	reg_method(ft, "sendNotification", [](Player * player, std::string const msg) {
 		ChatHandler(player->GetSession()).SendNotification(msg);
@@ -1330,7 +1326,9 @@ v8::Local<v8::FunctionTemplate> jcreate_template<Player *>() {
 		player->ApplySpellPowerBonus(value, apply.value_or(false));
 	});
 	reg_method(ft, "resetTypeCooldowns", [](Player * player, uint32_t const type) {
-		player->RemoveCategoryCooldown(type);
+		player->GetSpellHistory()->ResetCooldowns([type](auto cd) {
+			return cd->second.CategoryId == type;
+		});
 	});
 	reg_method(ft, "removeArenaSpellCooldowns", [](Player * player) {
 		player->RemoveArenaSpellCooldowns();

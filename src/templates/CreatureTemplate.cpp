@@ -15,6 +15,7 @@
 #include "NodePropertySystem.h"
 #include "ObjectMgr.h"
 #include "SpawnCreatureBuilder.h"
+#include "SpellHistory.h"
 #include "ThreatManager.h"
 #include "Unit.h"
 #include "UnitDefines.h"
@@ -155,10 +156,10 @@ v8::Local<v8::FunctionTemplate> jcreate_template<Creature *>() {
 		return c->HasSpell(spell_id);
 	});
 	reg_method(ft, "hasSpellCooldown", [](Creature * c, uint32_t spell_id) {
-		return c->HasSpellCooldown(spell_id);
+		return c->GetSpellHistory()->HasCooldown(spell_id);
 	});
 	reg_method(ft, "getSpellCooldown", [](Creature * c, uint32_t spell_id) {
-		return c->GetSpellCooldown(spell_id);
+		return c->GetSpellHistory()->GetRemainingCooldown(spell_id);
 	});
 	reg_method(ft, "hasQuest", [](Creature * c, uint32_t quest_id) {
 		return c->hasQuest(quest_id);
